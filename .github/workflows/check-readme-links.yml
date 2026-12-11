@@ -1,0 +1,30 @@
+name: Validate README links
+
+on:
+  push:
+    paths:
+      - "README.md"
+      - "scripts/check_readme_links.py"
+      - ".github/workflows/check-readme-links.yml"
+  pull_request:
+    paths:
+      - "README.md"
+      - "scripts/check_readme_links.py"
+      - ".github/workflows/check-readme-links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check local README links
+        run: python scripts/check_readme_links.py
